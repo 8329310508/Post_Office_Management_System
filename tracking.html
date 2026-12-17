@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% block content %}<h2 class="mb-3">Track Your Parcel</h2>
+<div class="card p-4 mb-3"><form method="post" class="row g-2"><div class="col-md-9"><input name="parcel_no" class="form-control" placeholder="Enter parcel number (e.g. PO10001)" required></div><div class="col-md-3"><button class="btn btn-primary w-100">Track Parcel</button></div></form></div>
+{% if parcel %}<div class="card p-4"><h4>{{parcel.parcel_no}}</h4><p><b>Sender:</b> {{parcel.sender_name}}</p><p><b>Receiver:</b> {{parcel.receiver_name}}</p><p><b>Destination:</b> {{parcel.destination}}</p><p><b>Booking Date:</b> {{parcel.booking_date}}</p><h5>Status: <span class="badge text-bg-success">{{parcel.status}}</span></h5></div>
+{% elif request.method=='POST' %}<div class="alert alert-warning">No parcel found with that number. Please check and try again.</div>{% endif %}{% endblock %}

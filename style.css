@@ -1,0 +1,13 @@
+:root{--navy:#17365d;--blue:#245b91;--pale:#edf4fb}
+body{background:#f4f7fb;color:#243247;font-family:Arial,sans-serif}
+.topbar{background:var(--navy);box-shadow:0 3px 12px #102b4930}
+.hero{background:linear-gradient(120deg,#17365d,#3978ad);color:white}
+.hero h1{font-weight:750}
+.stat-card{border:0;border-radius:14px;box-shadow:0 4px 18px #17365d12}
+.muted{color:#6b7b8e}
+.card{border:0;border-radius:14px;box-shadow:0 4px 18px #17365d10;overflow:hidden}
+.card-header{padding:1rem}
+.table{vertical-align:middle}
+.table thead{background:var(--pale)}
+.btn-primary{background:var(--blue);border-color:var(--blue)}
+footer{color:#8290a0}
