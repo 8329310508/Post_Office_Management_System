@@ -14,7 +14,7 @@ app.secret_key = os.environ.get(
 
 # TiDB Online Database Configuration
 BASE_DIR = Path(__file__).resolve().parent
-CA_PATH = BASE_DIR / "ca.pem"
+CA_PATH = Path(os.environ.get("TIDB_CA_PATH", str(BASE_DIR / "ca.pem")))
 
 DB_CONFIG = {
     "host": "gateway01.ap-southeast-1.prod.aws.tidbcloud.com",
