@@ -1,0 +1,220 @@
+
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+.tracking-header {
+    background: linear-gradient(120deg, #071b35, #14569b);
+    color: white;
+    padding: 35px;
+    border-radius: 20px;
+    margin-bottom: 28px;
+}
+
+.tracking-card {
+    background: white;
+    border: 0;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 6px 25px rgba(7,27,53,.08);
+}
+
+.tracking-icon {
+    width: 65px;
+    height: 65px;
+    background: #eaf2ff;
+    color: #14569b;
+    border-radius: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 18px;
+}
+
+.detail-box {
+    background: #f3f6fc;
+    border-radius: 12px;
+    padding: 16px;
+    height: 100%;
+    overflow-wrap: anywhere;
+}
+
+.detail-box small {
+    color: #718096;
+    display: block;
+    margin-bottom: 7px;
+}
+
+.detail-box strong {
+    color: #102b49;
+}
+
+.tracking-result {
+    border-left: 5px solid #14569b;
+    border-radius: 15px;
+    background: white;
+    padding: 25px;
+    box-shadow: 0 5px 20px rgba(7,27,53,.07);
+}
+
+.track-btn {
+    background: #ffbd35;
+    border: none;
+    color: #071b35;
+    font-weight: 700;
+}
+
+.track-btn:hover {
+    background: #f2a900;
+    color: #071b35;
+}
+
+.tracking-input {
+    min-height: 48px;
+    border-radius: 9px;
+}
+
+</style>
+
+<!-- HEADER -->
+<div class="tracking-header">
+    <span class="badge bg-warning text-dark mb-3">
+        PARCEL TRACKING
+    </span>
+
+    <h2 class="fw-bold">
+        <i class="fa-solid fa-location-dot me-2"></i>
+        Track Your Parcel
+    </h2>
+
+    <p class="mb-0">
+        Enter your parcel number to check its latest recorded status.
+    </p>
+</div>
+
+<!-- SEARCH FORM -->
+<div class="tracking-card mb-4">
+
+    <div class="tracking-icon">
+        <i class="fa-solid fa-box-open"></i>
+    </div>
+
+    <h4 class="fw-bold">Enter Tracking Number</h4>
+
+    <p class="text-muted">
+        Enter the parcel number provided during booking.
+    </p>
+
+    <form method="post" class="row g-3">
+
+        <div class="col-md-9">
+            <input
+                type="text"
+                name="parcel_no"
+                class="form-control tracking-input"
+                placeholder="Example: PO10001"
+                required
+            >
+        </div>
+
+        <div class="col-md-3">
+            <button type="submit"
+                    class="btn track-btn w-100 tracking-input">
+                <i class="fa-solid fa-magnifying-glass me-2"></i>
+                Track Parcel
+            </button>
+        </div>
+
+    </form>
+</div>
+
+<!-- PARCEL RESULT -->
+{% if parcel %}
+
+<div class="tracking-result">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-4">
+        <div>
+            <small class="text-muted">TRACKING NUMBER</small>
+            <h3 class="fw-bold text-primary mb-0">
+                {{ parcel.parcel_no }}
+            </h3>
+        </div>
+
+        <span class="badge bg-success fs-6 px-3 py-2 mt-2">
+            {{ parcel.status }}
+        </span>
+    </div>
+
+    <hr>
+
+    <h5 class="fw-bold mb-3">
+        <i class="fa-solid fa-circle-info text-primary me-2"></i>
+        Parcel Information
+    </h5>
+
+    <div class="row g-3">
+
+        <div class="col-md-6">
+            <div class="detail-box">
+                <small>Sender</small>
+                <strong>{{ parcel.sender_name }}</strong>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="detail-box">
+                <small>Receiver</small>
+                <strong>{{ parcel.receiver_name }}</strong>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="detail-box">
+                <small>Destination</small>
+                <strong>{{ parcel.destination }}</strong>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="detail-box">
+                <small>Booking Date</small>
+                <strong>{{ parcel.booking_date }}</strong>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="detail-box">
+                <small>Parcel Type</small>
+                <strong>{{ parcel.parcel_type }}</strong>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="detail-box">
+                <small>Current Status</small>
+                <strong>{{ parcel.status }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="alert alert-info mt-4 mb-0">
+        <i class="fa-solid fa-circle-check me-2"></i>
+        This result shows the parcel status recorded in SmartShip.
+    </div>
+
+</div>
+
+{% elif searched %}
+
+<div class="alert alert-warning">
+    <i class="fa-solid fa-triangle-exclamation me-2"></i>
+    No parcel found. Please check your tracking number and try again.
+</div>
+
+{% endif %}
+
+{% endblock %}
